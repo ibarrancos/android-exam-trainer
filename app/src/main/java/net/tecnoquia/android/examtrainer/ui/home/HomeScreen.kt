@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,7 +20,11 @@ import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.ui.theme.ExamTrainerTheme
 
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    onSelectExam: () -> Unit = {},
+    onLogin: () -> Unit = {}
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -37,6 +43,13 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        Spacer(modifier = Modifier.height(24.dp))
+        Button(onClick = onSelectExam) {
+            Text(text = stringResource(R.string.home_select_exam))
+        }
+        TextButton(onClick = onLogin) {
+            Text(text = stringResource(R.string.home_login))
+        }
     }
 }
 
