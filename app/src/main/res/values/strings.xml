@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">ExamTrainer</string>
+    <string name="home_title">Prepárate para tus exámenes</string>
+    <string name="home_description">Practica con exámenes tipo test y sigue tu progreso.</string>
 </resources>
