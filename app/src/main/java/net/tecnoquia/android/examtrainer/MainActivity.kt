@@ -8,10 +8,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import dagger.hilt.android.AndroidEntryPoint
 import net.tecnoquia.android.examtrainer.ui.splash.SplashScreen
 import net.tecnoquia.android.examtrainer.ui.navigation.ExamTrainerApp
 import net.tecnoquia.android.examtrainer.ui.theme.ExamTrainerTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
