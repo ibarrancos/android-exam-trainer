@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    El backend Quiz solo está disponible por HTTP (sin cifrar). Android bloquea ese tráfico
+    por defecto, así que se permite únicamente para este dominio. Ver ADR-004.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">quiz.casa.tecnoquia.com</domain>
+    </domain-config>
+</network-security-config>
