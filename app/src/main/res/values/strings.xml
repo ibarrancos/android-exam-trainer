@@ -24,7 +24,12 @@
     <string name="statistics_title">Estadísticas</string>
     <string name="statistics_description">Aquí podrás consultar tu evolución y los resultados guardados.</string>
     <string name="settings_title">Ajustes</string>
-    <string name="settings_description">Aquí se configurarán las preferencias de ExamTrainer.</string>
+    <string name="settings_backend_url">URL del backend</string>
+    <string name="settings_backend_url_hint">Dirección base de la API de Quiz, por ejemplo http://servidor/quiz/api/v1/repository/</string>
+    <string name="settings_backend_url_invalid">Introduce una URL válida que empiece por http:// o https://</string>
+    <string name="settings_backend_url_saved">URL guardada</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_reset">Restablecer</string>
     <string name="login_title">Iniciar sesión</string>
     <string name="login_description">La autenticación se incorporará próximamente.</string>
     <string name="login_register">Crear cuenta</string>
