@@ -31,4 +31,17 @@
     <string name="register_title">Registro</string>
     <string name="register_description">El registro se incorporará en un hito posterior.</string>
     <string name="register_back_to_login">Volver a iniciar sesión</string>
+    <string name="api_test_title">Prueba de API</string>
+    <string name="api_test_description">Pantalla temporal que muestra datos reales del backend Quiz (hito H2).</string>
+    <string name="api_test_exam_section">Consultar un examen</string>
+    <string name="api_test_load_exam">Consultar examen</string>
+    <string name="api_test_exam_summary">Examen %1$d · %2$d · %3$s</string>
+    <string name="api_test_exam_questions">Preguntas: %1$d</string>
+    <string name="api_test_exam_first_question">Primera pregunta: %1$s</string>
+    <string name="api_test_topics_section">Temas</string>
+    <string name="api_test_retry">Reintentar</string>
+    <string name="api_error_network">No se pudo conectar con el servidor. Revisa tu conexión.</string>
+    <string name="api_error_server">El servidor respondió con un error: %1$s</string>
+    <string name="api_error_unknown">Ocurrió un error inesperado.</string>
+    <string name="navigation_api_test">Prueba de API</string>
 </resources>
