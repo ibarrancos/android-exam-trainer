@@ -21,7 +21,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    // Se sustituirá por la URL configurable guardada en Room en el hito H3 (#7).
+    // URL fija por ahora; más adelante será configurable y se guardará en Room.
     private const val BASE_URL = "http://quiz.casa.tecnoquia.com/quiz/api/v1/repository/"
 
     @Provides

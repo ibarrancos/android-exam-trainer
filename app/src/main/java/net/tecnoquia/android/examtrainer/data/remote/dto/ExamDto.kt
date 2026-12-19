@@ -20,7 +20,7 @@ data class QuestionDto(
 
 /**
  * Examen del backend. Un examen inexistente no devuelve 404 sino HTTP 200 con
- * `{"Response":"ERROR","Message":"..."}` (ver ADR-004). Por eso los campos propios del
+ * `{"Response":"ERROR","Message":"..."}`. Por eso los campos propios del
  * examen son opcionales y se incluyen `response`/`message`: el Repository decide si la
  * respuesta es un examen válido o un error.
  */

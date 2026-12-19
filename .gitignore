@@ -1,4 +1,56 @@
+# -- Android / Gradle -----------------------------------
 *.iml
+.gradle/
+local.properties
+.cxx/
+build/
+captures/
+.externalNativeBuild/
+.idea/*
+
+# Android Studio / IntelliJ
+.idea/
+*.hprof
+
+# Keystores y secretos (NO versionar)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# APK / AAB / artefactos
+*.apk
+*.aab
+*.ap_
+*.dex
+release/
+output.json
+
+# -- Editores -------------------------------------------
+# vim
+.*.sw[a-z]
+*.un~
+Session.vim
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# -- Sistemas Operativos --------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# -- Logs / temporales ----------------------------------
+*.log
+*.tmp
+*.bak
+
+!gradle/wrapper/gradle-wrapper.jar
 .gradle
 /local.properties
 /.idea/caches

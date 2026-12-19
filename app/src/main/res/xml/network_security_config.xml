@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     El backend Quiz solo está disponible por HTTP (sin cifrar). Android bloquea ese tráfico
-    por defecto, así que se permite únicamente para este dominio. Ver ADR-004.
+    por defecto, así que se permite únicamente para este dominio.
 -->
 <network-security-config>
     <domain-config cleartextTrafficPermitted="true">

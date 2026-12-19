@@ -11,7 +11,7 @@
     <string name="navigation_title">ExamTrainer</string>
     <string name="navigation_menu_description">Abrir menú de navegación</string>
     <string name="exam_selection_title">Seleccionar examen</string>
-    <string name="exam_selection_description">El catálogo se conectará en un hito posterior. Introduce un ID solo para probar el paso de parámetros de navegación.</string>
+    <string name="exam_selection_description">El catálogo se conectará próximamente. Introduce un ID solo para probar el paso de parámetros de navegación.</string>
     <string name="exam_id_label">ID del examen</string>
     <string name="exam_id_error">Introduce un ID numérico positivo.</string>
     <string name="exam_continue">Abrir simulacro</string>
@@ -26,13 +26,13 @@
     <string name="settings_title">Ajustes</string>
     <string name="settings_description">Aquí se configurarán las preferencias de ExamTrainer.</string>
     <string name="login_title">Iniciar sesión</string>
-    <string name="login_description">La autenticación se incorporará en un hito posterior.</string>
+    <string name="login_description">La autenticación se incorporará próximamente.</string>
     <string name="login_register">Crear cuenta</string>
     <string name="register_title">Registro</string>
-    <string name="register_description">El registro se incorporará en un hito posterior.</string>
+    <string name="register_description">El registro se incorporará próximamente.</string>
     <string name="register_back_to_login">Volver a iniciar sesión</string>
     <string name="api_test_title">Prueba de API</string>
-    <string name="api_test_description">Pantalla temporal que muestra datos reales del backend Quiz (hito H2).</string>
+    <string name="api_test_description">Pantalla temporal que muestra datos reales del backend Quiz.</string>
     <string name="api_test_exam_section">Consultar un examen</string>
     <string name="api_test_load_exam">Consultar examen</string>
     <string name="api_test_exam_summary">Examen %1$d · %2$d · %3$s</string>
