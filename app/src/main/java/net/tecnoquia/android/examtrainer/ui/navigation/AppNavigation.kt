@@ -35,6 +35,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
+import net.tecnoquia.android.examtrainer.ui.apitest.ApiTestContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
 
 @Serializable
@@ -60,6 +61,9 @@ data object LoginRoute
 
 @Serializable
 data object RegisterRoute
+
+@Serializable
+data object ApiTestRoute
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,6 +148,9 @@ fun ExamTrainerApp() {
                     onAction = { navController.navigate(RegisterRoute) }
                 )
             }
+            composable<ApiTestRoute> {
+                ApiTestContainer()
+            }
             composable<RegisterRoute> {
                 PlaceholderDestination(
                     title = stringResource(R.string.register_title),
@@ -160,7 +167,8 @@ private enum class MainMenuDestination {
     HOME,
     EXAMS,
     STATISTICS,
-    SETTINGS
+    SETTINGS,
+    API_TEST
 }
 
 @Composable
@@ -210,6 +218,13 @@ private fun AppNavigationMenu(onNavigate: (MainMenuDestination) -> Unit) {
                 onClick = {
                     expanded = false
                     onNavigate(MainMenuDestination.SETTINGS)
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.navigation_api_test)) },
+                onClick = {
+                    expanded = false
+                    onNavigate(MainMenuDestination.API_TEST)
                 }
             )
         }
@@ -286,6 +301,7 @@ private fun NavHostController.navigateToTopLevel(destination: MainMenuDestinatio
         MainMenuDestination.EXAMS -> navigateToTopLevel(ExamSelectionRoute)
         MainMenuDestination.STATISTICS -> navigateToTopLevel(StatisticsRoute)
         MainMenuDestination.SETTINGS -> navigateToTopLevel(SettingsRoute)
+        MainMenuDestination.API_TEST -> navigateToTopLevel(ApiTestRoute)
     }
 }
 
