@@ -6,7 +6,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import net.tecnoquia.android.examtrainer.data.repository.QuizRepositoryImpl
+import net.tecnoquia.android.examtrainer.data.repository.SettingsRepositoryImpl
 import net.tecnoquia.android.examtrainer.domain.QuizRepository
+import net.tecnoquia.android.examtrainer.domain.SettingsRepository
 
 /** `@Binds` indica a Hilt qué implementación usar cuando alguien pide la interfaz. */
 @Module
@@ -16,4 +18,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindQuizRepository(impl: QuizRepositoryImpl): QuizRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
 }
