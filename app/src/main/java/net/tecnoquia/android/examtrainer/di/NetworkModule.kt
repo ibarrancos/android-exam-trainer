@@ -6,7 +6,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
+import net.tecnoquia.android.examtrainer.data.remote.BaseUrlInterceptor
 import net.tecnoquia.android.examtrainer.data.remote.QuizApi
+import net.tecnoquia.android.examtrainer.domain.SettingsRepository.Companion.DEFAULT_BACKEND_URL
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -21,9 +23,6 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    // URL fija por ahora; más adelante será configurable y se guardará en Room.
-    private const val BASE_URL = "http://quiz.casa.tecnoquia.com/quiz/api/v1/repository/"
-
     @Provides
     @Singleton
     fun provideJson(): Json = Json {
@@ -33,7 +32,9 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkHttpClient(baseUrlInterceptor: BaseUrlInterceptor): OkHttpClient = OkHttpClient.Builder()
+        // Primero reescribe la URL; así el log muestra la dirección real de la petición.
+        .addInterceptor(baseUrlInterceptor)
         .addInterceptor { chain ->
             // El backend responde XML por defecto: pedimos JSON explícitamente.
             chain.proceed(chain.request().newBuilder().header("Accept", "application/json").build())
@@ -44,7 +45,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideQuizApi(client: OkHttpClient, json: Json): QuizApi = Retrofit.Builder()
-        .baseUrl(BASE_URL)
+        // La URL real la decide BaseUrlInterceptor; esta es solo la base de partida.
+        .baseUrl(DEFAULT_BACKEND_URL)
         .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
