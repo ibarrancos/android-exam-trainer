@@ -37,6 +37,7 @@ import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.ui.apitest.ApiTestContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
+import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
 
 @Serializable
 data object HomeRoute
@@ -135,10 +136,7 @@ fun ExamTrainerApp() {
                 )
             }
             composable<SettingsRoute> {
-                PlaceholderDestination(
-                    title = stringResource(R.string.settings_title),
-                    description = stringResource(R.string.settings_description)
-                )
+                SettingsContainer()
             }
             composable<LoginRoute> {
                 PlaceholderDestination(
