@@ -12,7 +12,7 @@
     <string name="navigation_menu_description">Abrir menú de navegación</string>
     <string name="exam_selection_title">Seleccionar examen</string>
     <string name="exam_selection_description">El catálogo se conectará próximamente. Introduce un ID solo para probar el paso de parámetros de navegación.</string>
-    <string name="exam_id_label">ID del examen</string>
+        <string name="exam_id_label">ID del examen</string>
     <string name="exam_id_error">Introduce un ID numérico positivo.</string>
     <string name="exam_continue">Abrir simulacro</string>
     <string name="exam_simulation_title">Simulacro</string>
@@ -47,6 +47,14 @@
     <string name="api_test_retry">Reintentar</string>
     <string name="api_error_network">No se pudo conectar con el servidor. Revisa tu conexión.</string>
     <string name="api_error_server">El servidor respondió con un error: %1$s</string>
+    <string name="api_error_http">El servidor respondió con el código %1$d.</string>
     <string name="api_error_unknown">Ocurrió un error inesperado.</string>
     <string name="navigation_api_test">Prueba de API</string>
+    <string name="exam_step_year">Elige el año</string>
+    <string name="exam_step_organism">%1$d · Elige el organismo</string>
+    <string name="exam_step_exam">%1$d · %2$s · Elige el examen</string>
+    <string name="exam_empty_catalog">No hay exámenes disponibles.</string>
+    <string name="exam_empty_list">No hay exámenes para esta selección.</string>
+    <string name="exam_item_title">%1$s · %2$s</string>
+    <string name="exam_item_questions">%1$d preguntas</string>
 </resources>
