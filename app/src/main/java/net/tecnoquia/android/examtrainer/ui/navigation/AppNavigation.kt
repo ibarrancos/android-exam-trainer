@@ -43,6 +43,9 @@ data object HomeRoute
 data object ExamSelectionRoute
 
 @Serializable
+data class ExamDetailRoute(val examId: Int)
+
+@Serializable
 data class ExamSimulationRoute(val examId: Int)
 
 @Serializable

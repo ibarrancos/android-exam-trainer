@@ -44,4 +44,12 @@
     <string name="exam_empty_list">No hay exámenes para esta selección.</string>
     <string name="exam_item_title">%1$s · %2$s</string>
     <string name="exam_item_questions">%1$d preguntas</string>
+    <string name="exam_detail_title">Ficha del examen</string>
+    <string name="exam_detail_year">Año</string>
+    <string name="exam_detail_organism">Organismo</string>
+    <string name="exam_detail_type">Tipo</string>
+    <string name="exam_detail_scale">Escala</string>
+    <string name="exam_detail_questions">Preguntas</string>
+    <string name="exam_detail_no_questions">Este examen no tiene preguntas y no se puede iniciar.</string>
+    <string name="exam_detail_start">Empezar simulacro</string>
 </resources>
