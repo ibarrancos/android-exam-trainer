@@ -6,6 +6,13 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// "26.12.1" → año 26, milestone 12, parche 1. El código numérico (261201) sube siempre
+// que suba la versión, como exige Android, sin tener que mantenerlo a mano.
+val appVersionName = providers.gradleProperty("app.versionName").get()
+val appVersionCode = appVersionName.split(".").map(String::toInt).let { (year, milestone, patch) ->
+    year * 10_000 + milestone * 100 + patch
+}
+
 android {
     namespace = "net.tecnoquia.android.examtrainer"
     compileSdk {
@@ -16,9 +23,9 @@ android {
         applicationId = "net.tecnoquia.android.examtrainer"
         minSdk = 24
         targetSdk = 37
-        // Versionado: ver .kiro/steering.md. versionName sigue el esquema AA.M.P.
-        versionCode = 1
-        versionName = "26.1.0"
+        // La versión se define en gradle.properties.
+        versionName = appVersionName
+        versionCode = appVersionCode
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
