@@ -2,12 +2,16 @@ package net.tecnoquia.android.examtrainer.data.repository
 
 import net.tecnoquia.android.examtrainer.data.remote.dto.AnswerDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.ExamDto
+import net.tecnoquia.android.examtrainer.data.remote.dto.ExamFacetsDto
+import net.tecnoquia.android.examtrainer.data.remote.dto.ExamSummaryDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.QuestionDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.TopicDto
 import net.tecnoquia.android.examtrainer.domain.model.Answer
 import net.tecnoquia.android.examtrainer.domain.model.Exam
+import net.tecnoquia.android.examtrainer.domain.model.ExamSummary
 import net.tecnoquia.android.examtrainer.domain.model.Question
 import net.tecnoquia.android.examtrainer.domain.model.Topic
+import net.tecnoquia.android.examtrainer.domain.model.YearFacet
 
 /** Error devuelto por el backend o respuesta con un formato inesperado. */
 class QuizApiException(message: String) : Exception(message)
@@ -40,3 +44,20 @@ fun ExamDto.toDomain(): Exam {
         questions = question.map { it.toDomain() },
     )
 }
+
+/** Años de más reciente a más antiguo (el backend ya los ordena así) con sus organismos. */
+fun ExamFacetsDto.toDomain(): List<YearFacet> = years.map { yearFacet ->
+    YearFacet(
+        year = yearFacet.year,
+        organisms = yearFacet.organisms.map { it.organism }.distinct(),
+    )
+}
+
+fun ExamSummaryDto.toDomain() = ExamSummary(
+    id = id,
+    year = year,
+    scale = scale,
+    organism = organism,
+    type = type,
+    questionCount = questionCount,
+)
