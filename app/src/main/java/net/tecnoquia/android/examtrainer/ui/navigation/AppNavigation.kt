@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
+import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
 import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
 
@@ -96,6 +97,13 @@ fun ExamTrainerApp() {
             composable<ExamSelectionRoute> {
                 ExamSelectionContainer(
                     onOpenExam = { examId ->
+                        navController.navigate(ExamDetailRoute(examId))
+                    }
+                )
+            }
+            composable<ExamDetailRoute> {
+                ExamDetailContainer(
+                    onStartExam = { examId ->
                         navController.navigate(ExamSimulationRoute(examId))
                     }
                 )
