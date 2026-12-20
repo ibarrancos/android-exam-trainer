@@ -182,6 +182,6 @@ private fun Loading() {
 private fun ErrorWithRetry(cause: Throwable, onRetry: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(errorMessage(cause), color = MaterialTheme.colorScheme.error)
-        Button(onClick = onRetry) { Text(stringResource(R.string.api_test_retry)) }
+        Button(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
     }
 }
