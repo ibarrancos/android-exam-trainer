@@ -36,6 +36,7 @@ import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
 import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
 import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
+import net.tecnoquia.android.examtrainer.ui.simulation.SimulationContainer
 
 @Serializable
 data object HomeRoute
@@ -110,14 +111,8 @@ fun ExamTrainerApp() {
             }
             composable<ExamSimulationRoute> { entry ->
                 val route = entry.toRoute<ExamSimulationRoute>()
-                PlaceholderDestination(
-                    title = stringResource(R.string.exam_simulation_title),
-                    description = stringResource(
-                        R.string.exam_simulation_description,
-                        route.examId
-                    ),
-                    actionLabel = stringResource(R.string.exam_show_result),
-                    onAction = {
+                SimulationContainer(
+                    onShowResult = {
                         navController.navigate(ExamResultRoute(route.examId))
                     }
                 )

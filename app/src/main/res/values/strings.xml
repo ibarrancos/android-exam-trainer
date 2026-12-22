@@ -11,9 +11,7 @@
     <string name="navigation_title">ExamTrainer</string>
     <string name="navigation_menu_description">Abrir menú de navegación</string>
     <string name="exam_selection_title">Seleccionar examen</string>
-        <string name="exam_simulation_title">Simulacro</string>
-    <string name="exam_simulation_description">Destino de prueba para el examen con ID %1$d.</string>
-    <string name="exam_show_result">Ver resultado</string>
+        <string name="exam_show_result">Ver resultado</string>
     <string name="exam_result_title">Resultado</string>
     <string name="exam_result_description">Destino de prueba para el resultado del examen con ID %1$d.</string>
     <string name="exam_open_statistics">Ver estadísticas</string>
