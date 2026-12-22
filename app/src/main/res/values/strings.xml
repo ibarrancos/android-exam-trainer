@@ -52,4 +52,13 @@
     <string name="exam_detail_questions">Preguntas</string>
     <string name="exam_detail_no_questions">Este examen no tiene preguntas y no se puede iniciar.</string>
     <string name="exam_detail_start">Empezar simulacro</string>
+    <string name="simulation_time">Tiempo</string>
+    <string name="simulation_average">Media</string>
+    <string name="simulation_completed">Completado</string>
+    <string name="simulation_score">Nota</string>
+    <string name="simulation_seconds">%1$s s</string>
+    <string name="simulation_question">%1$d/%2$d: %3$s</string>
+    <string name="simulation_finished">Simulacro terminado</string>
+    <string name="simulation_summary_correct">Aciertos: %1$d</string>
+    <string name="simulation_summary_wrong">Fallos: %1$d</string>
 </resources>
