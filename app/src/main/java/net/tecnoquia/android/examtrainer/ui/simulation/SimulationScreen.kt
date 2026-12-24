@@ -185,5 +185,5 @@ private fun Finished(
     }
 }
 
-private fun formatClock(totalSeconds: Long): String =
+internal fun formatClock(totalSeconds: Long): String =
     String.format(Locale.getDefault(), "%02d:%02d", totalSeconds / 60, totalSeconds % 60)

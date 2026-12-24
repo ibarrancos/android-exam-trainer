@@ -29,12 +29,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
 import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
+import net.tecnoquia.android.examtrainer.ui.result.ResultContainer
 import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
 import net.tecnoquia.android.examtrainer.ui.simulation.SimulationContainer
 
@@ -51,7 +51,7 @@ data class ExamDetailRoute(val examId: Int)
 data class ExamSimulationRoute(val examId: Int)
 
 @Serializable
-data class ExamResultRoute(val examId: Int)
+data class ExamResultRoute(val attemptId: String)
 
 @Serializable
 data object StatisticsRoute
@@ -109,24 +109,20 @@ fun ExamTrainerApp() {
                     }
                 )
             }
-            composable<ExamSimulationRoute> { entry ->
-                val route = entry.toRoute<ExamSimulationRoute>()
+            composable<ExamSimulationRoute> {
                 SimulationContainer(
-                    onShowResult = {
-                        navController.navigate(ExamResultRoute(route.examId))
+                    onShowResult = { attemptId ->
+                        // Se saca el simulacro de la pila: volver atrás desde el resultado
+                        // no debe reabrir un simulacro ya terminado.
+                        navController.navigate(ExamResultRoute(attemptId)) {
+                            popUpTo<ExamSimulationRoute> { inclusive = true }
+                        }
                     }
                 )
             }
-            composable<ExamResultRoute> { entry ->
-                val route = entry.toRoute<ExamResultRoute>()
-                PlaceholderDestination(
-                    title = stringResource(R.string.exam_result_title),
-                    description = stringResource(
-                        R.string.exam_result_description,
-                        route.examId
-                    ),
-                    actionLabel = stringResource(R.string.exam_open_statistics),
-                    onAction = { navController.navigate(StatisticsRoute) }
+            composable<ExamResultRoute> {
+                ResultContainer(
+                    onOpenStatistics = { navController.navigate(StatisticsRoute) }
                 )
             }
             composable<StatisticsRoute> {

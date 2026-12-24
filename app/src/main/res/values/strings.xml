@@ -13,7 +13,6 @@
     <string name="exam_selection_title">Seleccionar examen</string>
         <string name="exam_show_result">Ver resultado</string>
     <string name="exam_result_title">Resultado</string>
-    <string name="exam_result_description">Destino de prueba para el resultado del examen con ID %1$d.</string>
     <string name="exam_open_statistics">Ver estadísticas</string>
     <string name="statistics_title">Estadísticas</string>
     <string name="statistics_description">Aquí podrás consultar tu evolución y los resultados guardados.</string>
@@ -59,5 +58,10 @@
     <string name="simulation_finished">Simulacro terminado</string>
     <string name="simulation_summary_correct">Aciertos: %1$d</string>
     <string name="simulation_summary_wrong">Fallos: %1$d</string>
+    <string name="result_date">Fecha</string>
+    <string name="result_correct">Aciertos</string>
+    <string name="result_wrong">Fallos</string>
+    <string name="result_questions">Preguntas</string>
+    <string name="result_not_found">No se encontró el resultado.</string>
     <string name="simulation_save_error">No se pudo guardar el resultado en el dispositivo.</string>
 </resources>
