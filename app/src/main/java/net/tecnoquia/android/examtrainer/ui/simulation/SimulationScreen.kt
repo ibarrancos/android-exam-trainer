@@ -36,14 +36,17 @@ import net.tecnoquia.android.examtrainer.ui.theme.AnswerWrong
 
 @Composable
 fun SimulationContainer(
-    onShowResult: () -> Unit,
+    onShowResult: (attemptId: String) -> Unit,
     viewModel: SimulationViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val saveState by viewModel.saveState.collectAsStateWithLifecycle()
     SimulationScreen(
         state = state,
+        saveState = saveState,
         onAnswer = viewModel::onAnswerSelected,
         onRetry = viewModel::load,
+        onRetrySave = viewModel::saveAttempt,
         onShowResult = onShowResult,
     )
 }
@@ -51,9 +54,11 @@ fun SimulationContainer(
 @Composable
 fun SimulationScreen(
     state: UiState<SimulationState>,
+    saveState: SaveState,
     onAnswer: (Int) -> Unit,
     onRetry: () -> Unit,
-    onShowResult: () -> Unit,
+    onRetrySave: () -> Unit,
+    onShowResult: (attemptId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     when (state) {
@@ -78,7 +83,7 @@ fun SimulationScreen(
                 Text(data.title, style = MaterialTheme.typography.titleMedium)
                 Metrics(data)
                 if (data.isFinished) {
-                    Finished(data, onShowResult)
+                    Finished(data, saveState, onRetrySave, onShowResult)
                 } else {
                     QuestionBlock(data, onAnswer)
                 }
@@ -159,11 +164,25 @@ private fun AnswerCard(answer: Answer, selectedAnswerId: Int?, onClick: () -> Un
 }
 
 @Composable
-private fun Finished(data: SimulationState, onShowResult: () -> Unit) {
+private fun Finished(
+    data: SimulationState,
+    saveState: SaveState,
+    onRetrySave: () -> Unit,
+    onShowResult: (attemptId: String) -> Unit,
+) {
     Text(stringResource(R.string.simulation_finished), style = MaterialTheme.typography.headlineSmall)
     Text(stringResource(R.string.simulation_summary_correct, data.correctCount))
     Text(stringResource(R.string.simulation_summary_wrong, data.wrongCount))
-    Button(onClick = onShowResult) { Text(stringResource(R.string.exam_show_result)) }
+    when (saveState) {
+        SaveState.Idle, SaveState.Saving -> CircularProgressIndicator()
+        is SaveState.Saved -> Button(onClick = { onShowResult(saveState.attemptId) }) {
+            Text(stringResource(R.string.exam_show_result))
+        }
+        is SaveState.Failed -> {
+            Text(stringResource(R.string.simulation_save_error), color = MaterialTheme.colorScheme.error)
+            Button(onClick = onRetrySave) { Text(stringResource(R.string.action_retry)) }
+        }
+    }
 }
 
 private fun formatClock(totalSeconds: Long): String =

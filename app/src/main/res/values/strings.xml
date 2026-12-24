@@ -59,4 +59,5 @@
     <string name="simulation_finished">Simulacro terminado</string>
     <string name="simulation_summary_correct">Aciertos: %1$d</string>
     <string name="simulation_summary_wrong">Fallos: %1$d</string>
+    <string name="simulation_save_error">No se pudo guardar el resultado en el dispositivo.</string>
 </resources>
