@@ -73,6 +73,7 @@ class SimulationViewModel @Inject constructor(
         val shuffled = exam.questions.shuffled().map { it.copy(answers = it.answers.shuffled()) }
         _state.value = UiState.Success(
             SimulationState(
+                examId = exam.id,
                 title = "${exam.year} · ${exam.organism}",
                 questions = shuffled,
                 scorer = scorer,

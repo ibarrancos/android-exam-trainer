@@ -5,8 +5,10 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import net.tecnoquia.android.examtrainer.data.repository.AttemptRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.QuizRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.SettingsRepositoryImpl
+import net.tecnoquia.android.examtrainer.domain.AttemptRepository
 import net.tecnoquia.android.examtrainer.domain.QuizRepository
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository
 
@@ -18,6 +20,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindQuizRepository(impl: QuizRepositoryImpl): QuizRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAttemptRepository(impl: AttemptRepositoryImpl): AttemptRepository
 
     @Binds
     @Singleton

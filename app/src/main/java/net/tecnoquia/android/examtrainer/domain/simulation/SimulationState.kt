@@ -20,6 +20,7 @@ data class AnsweredQuestion(
  * @property elapsedSeconds reloj total desde que empezó, incluido el tiempo de feedback.
  */
 data class SimulationState(
+    val examId: Int,
     val title: String,
     val questions: List<Question>,
     val scorer: ExamScorer,
