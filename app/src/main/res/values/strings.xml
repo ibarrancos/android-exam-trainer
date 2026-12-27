@@ -15,6 +15,10 @@
     <string name="exam_result_title">Resultado</string>
     <string name="exam_open_statistics">Ver estadísticas</string>
     <string name="statistics_title">Estadísticas</string>
+    <string name="reminder_channel_name">Recordatorios</string>
+    <string name="reminder_channel_description">Avisos diarios para entrenar</string>
+    <string name="reminder_notification_title">Es hora de entrenar</string>
+    <string name="reminder_notification_text">Haz un simulacro y mejora tu nota.</string>
     <string name="statistics_empty">Aún no hay intentos guardados. Completa un simulacro para ver tus estadísticas.</string>
     <string name="statistics_summary">Resumen</string>
     <string name="statistics_attempts">Intentos</string>
