@@ -15,6 +15,15 @@
     <string name="exam_result_title">Resultado</string>
     <string name="exam_open_statistics">Ver estadísticas</string>
     <string name="statistics_title">Estadísticas</string>
+    <string name="action_accept">Aceptar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="reminder_title">Recordatorio diario</string>
+    <string name="reminder_switch_label">Avisarme cada día para entrenar</string>
+    <string name="reminder_time_label">Hora del aviso</string>
+    <string name="reminder_permission_denied">Sin el permiso de notificaciones no puedo avisarte. Puedes volver a activar el recordatorio cuando quieras.</string>
+    <string name="reminder_permission_blocked">El permiso de notificaciones está bloqueado. Actívalo en los ajustes del sistema para recibir el aviso.</string>
+    <string name="reminder_permission_revoked">Las notificaciones están desactivadas para la app, así que no recibirás el aviso.</string>
+    <string name="reminder_open_settings">Abrir ajustes</string>
     <string name="reminder_channel_name">Recordatorios</string>
     <string name="reminder_channel_description">Avisos diarios para entrenar</string>
     <string name="reminder_notification_title">Es hora de entrenar</string>

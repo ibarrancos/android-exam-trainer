@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +32,7 @@ fun SettingsContainer(viewModel: SettingsViewModel = hiltViewModel()) {
         onUrlChange = viewModel::onUrlChange,
         onSave = viewModel::save,
         onReset = viewModel::reset,
+        extraContent = { ReminderSection() },
     )
 }
 
@@ -40,10 +43,12 @@ fun SettingsScreen(
     onSave: () -> Unit,
     onReset: () -> Unit,
     modifier: Modifier = Modifier,
+    extraContent: @Composable () -> Unit = {},
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -68,5 +73,6 @@ fun SettingsScreen(
             Button(onClick = onSave) { Text(stringResource(R.string.settings_save)) }
             OutlinedButton(onClick = onReset) { Text(stringResource(R.string.settings_reset)) }
         }
+        extraContent()
     }
 }
