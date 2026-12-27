@@ -61,18 +61,5 @@ class AttemptRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getAttempt(id: String): AttemptResult? = dao.getById(id)?.let {
-        AttemptResult(
-            id = it.id,
-            examId = it.examId,
-            title = it.title,
-            finishedAt = it.finishedAt,
-            totalQuestions = it.totalQuestions,
-            correctCount = it.correctCount,
-            wrongCount = it.wrongCount,
-            score = it.score,
-            totalSeconds = it.totalSeconds,
-            averageResponseSeconds = it.averageResponseMillis / 1000.0,
-        )
-    }
+    override suspend fun getAttempt(id: String): AttemptResult? = dao.getById(id)?.toDomain()
 }
