@@ -12,6 +12,7 @@ import net.tecnoquia.android.examtrainer.data.local.AppDatabase
 import net.tecnoquia.android.examtrainer.data.local.MIGRATION_1_2
 import net.tecnoquia.android.examtrainer.data.local.dao.AppSettingDao
 import net.tecnoquia.android.examtrainer.data.local.dao.AttemptDao
+import net.tecnoquia.android.examtrainer.data.local.dao.StatisticsDao
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -29,4 +30,7 @@ object DatabaseModule {
 
     @Provides
     fun provideAttemptDao(database: AppDatabase): AttemptDao = database.attemptDao()
+
+    @Provides
+    fun provideStatisticsDao(database: AppDatabase): StatisticsDao = database.statisticsDao()
 }

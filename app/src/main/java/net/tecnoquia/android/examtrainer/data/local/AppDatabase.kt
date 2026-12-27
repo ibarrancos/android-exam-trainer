@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import net.tecnoquia.android.examtrainer.data.local.dao.AppSettingDao
 import net.tecnoquia.android.examtrainer.data.local.dao.AttemptDao
+import net.tecnoquia.android.examtrainer.data.local.dao.StatisticsDao
 import net.tecnoquia.android.examtrainer.data.local.entity.AppSetting
 import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
@@ -17,4 +18,5 @@ import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswerTopic
 abstract class AppDatabase : RoomDatabase() {
     abstract fun appSettingDao(): AppSettingDao
     abstract fun attemptDao(): AttemptDao
+    abstract fun statisticsDao(): StatisticsDao
 }
