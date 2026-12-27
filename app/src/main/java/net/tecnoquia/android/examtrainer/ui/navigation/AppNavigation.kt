@@ -37,6 +37,7 @@ import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
 import net.tecnoquia.android.examtrainer.ui.result.ResultContainer
 import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
 import net.tecnoquia.android.examtrainer.ui.simulation.SimulationContainer
+import net.tecnoquia.android.examtrainer.ui.statistics.StatisticsContainer
 
 @Serializable
 data object HomeRoute
@@ -126,9 +127,10 @@ fun ExamTrainerApp() {
                 )
             }
             composable<StatisticsRoute> {
-                PlaceholderDestination(
-                    title = stringResource(R.string.statistics_title),
-                    description = stringResource(R.string.statistics_description)
+                StatisticsContainer(
+                    onOpenAttempt = { attemptId ->
+                        navController.navigate(ExamResultRoute(attemptId))
+                    }
                 )
             }
             composable<SettingsRoute> {
