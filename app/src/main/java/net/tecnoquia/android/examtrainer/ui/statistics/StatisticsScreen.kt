@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,16 +36,18 @@ import net.tecnoquia.android.examtrainer.ui.common.errorMessage
 
 @Composable
 fun StatisticsContainer(
+    isWide: Boolean,
     onOpenAttempt: (attemptId: String) -> Unit,
     viewModel: StatisticsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    StatisticsScreen(state = state, onOpenAttempt = onOpenAttempt)
+    StatisticsScreen(state = state, isWide = isWide, onOpenAttempt = onOpenAttempt)
 }
 
 @Composable
 fun StatisticsScreen(
     state: UiState<Statistics>,
+    isWide: Boolean,
     onOpenAttempt: (attemptId: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -66,7 +69,7 @@ fun StatisticsScreen(
                 style = MaterialTheme.typography.bodyLarge,
             )
         } else {
-            StatisticsContent(state.data, onOpenAttempt, modifier)
+            StatisticsContent(state.data, isWide, onOpenAttempt, modifier)
         }
     }
 }
@@ -74,33 +77,65 @@ fun StatisticsScreen(
 @Composable
 private fun StatisticsContent(
     data: Statistics,
+    isWide: Boolean,
     onOpenAttempt: (attemptId: String) -> Unit,
     modifier: Modifier,
 ) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        item {
-            Text(stringResource(R.string.statistics_title), style = MaterialTheme.typography.headlineSmall)
+    val spacing = Arrangement.spacedBy(16.dp)
+    if (isWide) {
+        // Ventana ancha: resumen y gráficos a la izquierda, histórico a la derecha. Cada
+        // columna es una lista con su propio scroll.
+        Row(modifier = modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(24.dp),
+                verticalArrangement = spacing,
+            ) { overviewItems(data) }
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(24.dp),
+                verticalArrangement = spacing,
+            ) { historyItems(data, onOpenAttempt) }
         }
-        item { SummaryCard(data.summary) }
-        item {
-            SectionCard(stringResource(R.string.statistics_evolution)) {
-                // La lista llega del más reciente al más antiguo; el gráfico va en orden cronológico.
-                ScoreLineChart(scores = data.attempts.reversed().map { it.score })
-            }
+    } else {
+        LazyColumn(
+            modifier = modifier.fillMaxSize(),
+            contentPadding = PaddingValues(24.dp),
+            verticalArrangement = spacing,
+        ) {
+            overviewItems(data)
+            historyItems(data, onOpenAttempt)
         }
-        if (data.topicsWithMostErrors.isNotEmpty()) {
-            item { TopicsCard(data.topicsWithMostErrors) }
+    }
+}
+
+/** Título, resumen y gráficos. */
+private fun LazyListScope.overviewItems(data: Statistics) {
+    item {
+        Text(stringResource(R.string.statistics_title), style = MaterialTheme.typography.headlineSmall)
+    }
+    item { SummaryCard(data.summary) }
+    item {
+        SectionCard(stringResource(R.string.statistics_evolution)) {
+            // La lista llega del más reciente al más antiguo; el gráfico va en orden cronológico.
+            ScoreLineChart(scores = data.attempts.reversed().map { it.score })
         }
-        item {
-            Text(stringResource(R.string.statistics_history), style = MaterialTheme.typography.titleMedium)
-        }
-        items(data.attempts, key = { it.id }) { attempt ->
-            AttemptRow(attempt, onClick = { onOpenAttempt(attempt.id) })
-        }
+    }
+    if (data.topicsWithMostErrors.isNotEmpty()) {
+        item { TopicsCard(data.topicsWithMostErrors) }
+    }
+}
+
+/** Histórico de intentos. */
+private fun LazyListScope.historyItems(
+    data: Statistics,
+    onOpenAttempt: (attemptId: String) -> Unit,
+) {
+    item {
+        Text(stringResource(R.string.statistics_history), style = MaterialTheme.typography.titleMedium)
+    }
+    items(data.attempts, key = { it.id }) { attempt ->
+        AttemptRow(attempt, onClick = { onOpenAttempt(attempt.id) })
     }
 }
 

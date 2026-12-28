@@ -40,6 +40,7 @@ import androidx.navigation.compose.rememberNavController
 import kotlin.reflect.KClass
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
+import net.tecnoquia.android.examtrainer.ui.common.CenteredContent
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
 import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
 import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
@@ -162,13 +163,21 @@ fun ExamTrainerApp(widthSizeClass: WindowWidthSizeClass) {
                     }
                 }
             }
-            AppNavHost(navController = navController, modifier = Modifier.weight(1f))
+            AppNavHost(
+                navController = navController,
+                isWide = !useBottomBar,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
 
 @Composable
-private fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+private fun AppNavHost(
+    navController: NavHostController,
+    isWide: Boolean,
+    modifier: Modifier = Modifier,
+) {
     NavHost(
         navController = navController,
         startDestination = HomeRoute,
@@ -181,21 +190,26 @@ private fun AppNavHost(navController: NavHostController, modifier: Modifier = Mo
             )
         }
         composable<ExamSelectionRoute> {
-            ExamSelectionContainer(
-                onOpenExam = { examId ->
-                    navController.navigate(ExamDetailRoute(examId))
-                }
-            )
+            CenteredContent {
+                ExamSelectionContainer(
+                    onOpenExam = { examId ->
+                        navController.navigate(ExamDetailRoute(examId))
+                    }
+                )
+            }
         }
         composable<ExamDetailRoute> {
-            ExamDetailContainer(
-                onStartExam = { examId ->
-                    navController.navigate(ExamSimulationRoute(examId))
-                }
-            )
+            CenteredContent {
+                ExamDetailContainer(
+                    onStartExam = { examId ->
+                        navController.navigate(ExamSimulationRoute(examId))
+                    }
+                )
+            }
         }
         composable<ExamSimulationRoute> {
             SimulationContainer(
+                isWide = isWide,
                 onShowResult = { attemptId ->
                     // Se saca el simulacro de la pila: volver atrás desde el resultado
                     // no debe reabrir un simulacro ya terminado.
@@ -206,35 +220,42 @@ private fun AppNavHost(navController: NavHostController, modifier: Modifier = Mo
             )
         }
         composable<ExamResultRoute> {
-            ResultContainer(
-                onOpenStatistics = { navController.navigate(StatisticsRoute) }
-            )
+            CenteredContent {
+                ResultContainer(
+                    onOpenStatistics = { navController.navigate(StatisticsRoute) }
+                )
+            }
         }
         composable<StatisticsRoute> {
             StatisticsContainer(
+                isWide = isWide,
                 onOpenAttempt = { attemptId ->
                     navController.navigate(ExamResultRoute(attemptId))
                 }
             )
         }
         composable<SettingsRoute> {
-            SettingsContainer()
+            CenteredContent { SettingsContainer() }
         }
         composable<LoginRoute> {
-            PlaceholderDestination(
-                title = stringResource(R.string.login_title),
-                description = stringResource(R.string.login_description),
-                actionLabel = stringResource(R.string.login_register),
-                onAction = { navController.navigate(RegisterRoute) }
-            )
+            CenteredContent {
+                PlaceholderDestination(
+                    title = stringResource(R.string.login_title),
+                    description = stringResource(R.string.login_description),
+                    actionLabel = stringResource(R.string.login_register),
+                    onAction = { navController.navigate(RegisterRoute) }
+                )
+            }
         }
         composable<RegisterRoute> {
-            PlaceholderDestination(
-                title = stringResource(R.string.register_title),
-                description = stringResource(R.string.register_description),
-                actionLabel = stringResource(R.string.register_back_to_login),
-                onAction = { navController.popBackStack() }
-            )
+            CenteredContent {
+                PlaceholderDestination(
+                    title = stringResource(R.string.register_title),
+                    description = stringResource(R.string.register_description),
+                    actionLabel = stringResource(R.string.register_back_to_login),
+                    onAction = { navController.popBackStack() }
+                )
+            }
         }
     }
 }

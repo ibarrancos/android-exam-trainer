@@ -36,6 +36,7 @@ import net.tecnoquia.android.examtrainer.ui.theme.AnswerWrong
 
 @Composable
 fun SimulationContainer(
+    isWide: Boolean,
     onShowResult: (attemptId: String) -> Unit,
     viewModel: SimulationViewModel = hiltViewModel(),
 ) {
@@ -44,6 +45,7 @@ fun SimulationContainer(
     SimulationScreen(
         state = state,
         saveState = saveState,
+        isWide = isWide,
         onAnswer = viewModel::onAnswerSelected,
         onRetry = viewModel::load,
         onRetrySave = viewModel::saveAttempt,
@@ -55,6 +57,7 @@ fun SimulationContainer(
 fun SimulationScreen(
     state: UiState<SimulationState>,
     saveState: SaveState,
+    isWide: Boolean,
     onAnswer: (Int) -> Unit,
     onRetry: () -> Unit,
     onRetrySave: () -> Unit,
@@ -76,16 +79,40 @@ fun SimulationScreen(
 
         is UiState.Success -> {
             val data = state.data
-            Column(
-                modifier = modifier.fillMaxSize().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(data.title, style = MaterialTheme.typography.titleMedium)
-                Metrics(data)
+            val main: @Composable () -> Unit = {
                 if (data.isFinished) {
                     Finished(data, saveState, onRetrySave, onShowResult)
                 } else {
                     QuestionBlock(data, onAnswer)
+                }
+            }
+            if (isWide) {
+                // Ventana ancha: métricas a la izquierda y pregunta a la derecha, para que
+                // quepan sin scroll aunque la altura sea pequeña (móvil en horizontal).
+                Row(
+                    modifier = modifier.fillMaxSize().padding(24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(0.35f),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(data.title, style = MaterialTheme.typography.titleMedium)
+                        Metrics(data, vertical = true)
+                    }
+                    Column(
+                        modifier = Modifier.weight(0.65f),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) { main() }
+                }
+            } else {
+                Column(
+                    modifier = modifier.fillMaxSize().padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(data.title, style = MaterialTheme.typography.titleMedium)
+                    Metrics(data, vertical = false)
+                    main()
                 }
             }
         }
@@ -93,19 +120,34 @@ fun SimulationScreen(
 }
 
 @Composable
-private fun Metrics(data: SimulationState) {
+private fun Metrics(data: SimulationState, vertical: Boolean) {
     LinearProgressIndicator(
         progress = { data.progressPercent / 100f },
         modifier = Modifier.fillMaxWidth(),
     )
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    val time: @Composable () -> Unit = {
         Metric(stringResource(R.string.simulation_time), formatClock(data.elapsedSeconds))
+    }
+    val average: @Composable () -> Unit = {
         Metric(
             stringResource(R.string.simulation_average),
             stringResource(R.string.simulation_seconds, String.format(Locale.getDefault(), "%.1f", data.averageResponseSeconds)),
         )
+    }
+    val completed: @Composable () -> Unit = {
         Metric(stringResource(R.string.simulation_completed), "${data.progressPercent} %")
+    }
+    val score: @Composable () -> Unit = {
         Metric(stringResource(R.string.simulation_score), String.format(Locale.getDefault(), "%.2f", data.score))
+    }
+    if (vertical) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            time(); average(); completed(); score()
+        }
+    } else {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            time(); average(); completed(); score()
+        }
     }
 }
 
