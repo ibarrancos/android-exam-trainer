@@ -8,6 +8,7 @@ import net.tecnoquia.android.examtrainer.data.local.entity.AppSetting
 import net.tecnoquia.android.examtrainer.domain.InvalidBackendUrlException
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository.Companion.DEFAULT_BACKEND_URL
+import net.tecnoquia.android.examtrainer.domain.model.ThemeMode
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class SettingsRepositoryImpl @Inject constructor(
@@ -28,6 +29,15 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun resetBackendUrl() = dao.delete(KEY_BACKEND_URL)
 
+    /** Un valor ausente o desconocido se trata como "seguir al sistema". */
+    override val themeMode: Flow<ThemeMode> = dao.observe(KEY_THEME_MODE).map { value ->
+        ThemeMode.entries.firstOrNull { it.name == value } ?: ThemeMode.SYSTEM
+    }
+
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        dao.put(AppSetting(KEY_THEME_MODE, mode.name))
+    }
+
     /**
      * `HttpUrl` solo acepta `http`/`https` con host. Se rechazan además consultas y
      * fragmentos, y se asegura la barra final que exige Retrofit en la URL base.
@@ -41,5 +51,6 @@ class SettingsRepositoryImpl @Inject constructor(
 
     private companion object {
         const val KEY_BACKEND_URL = "backend_url"
+        const val KEY_THEME_MODE = "theme_mode"
     }
 }
