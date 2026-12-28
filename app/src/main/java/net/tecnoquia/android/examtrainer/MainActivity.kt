@@ -8,6 +8,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +23,7 @@ import net.tecnoquia.android.examtrainer.ui.splash.SplashScreen
 import net.tecnoquia.android.examtrainer.ui.theme.ExamTrainerTheme
 import net.tecnoquia.android.examtrainer.ui.theme.ThemeViewModel
 
+@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
@@ -56,7 +59,7 @@ class MainActivity : ComponentActivity() {
                 if (!splashFinished || themeMode == null) {
                     SplashScreen(onFinished = { splashFinished = true })
                 } else {
-                    ExamTrainerApp()
+                    ExamTrainerApp(widthSizeClass = calculateWindowSizeClass(this@MainActivity).widthSizeClass)
                 }
             }
         }

@@ -9,7 +9,6 @@
     <string name="navigation_statistics">Estadísticas</string>
     <string name="navigation_settings">Ajustes</string>
     <string name="navigation_title">ExamTrainer</string>
-    <string name="navigation_menu_description">Abrir menú de navegación</string>
     <string name="exam_selection_title">Seleccionar examen</string>
         <string name="exam_show_result">Ver resultado</string>
     <string name="exam_result_title">Resultado</string>

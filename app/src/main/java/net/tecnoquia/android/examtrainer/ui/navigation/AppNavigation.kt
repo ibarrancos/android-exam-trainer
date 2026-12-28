@@ -1,34 +1,43 @@
 package net.tecnoquia.android.examtrainer.ui.navigation
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlin.reflect.KClass
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
@@ -66,151 +75,165 @@ data object LoginRoute
 @Serializable
 data object RegisterRoute
 
+/**
+ * Destino principal de la navegación. `routes` son todas las rutas que cuentan como "estar en
+ * este apartado": así Exámenes sigue marcado mientras se ve el detalle o el simulacro.
+ */
+private data class TopLevelDestination(
+    val route: Any,
+    val routes: List<KClass<*>>,
+    val labelRes: Int,
+    val icon: ImageVector,
+)
+
+private val topLevelDestinations = listOf(
+    TopLevelDestination(HomeRoute, listOf(HomeRoute::class), R.string.navigation_home, Icons.Filled.Home),
+    TopLevelDestination(
+        ExamSelectionRoute,
+        listOf(
+            ExamSelectionRoute::class,
+            ExamDetailRoute::class,
+            ExamSimulationRoute::class,
+            ExamResultRoute::class,
+        ),
+        R.string.navigation_exams,
+        Icons.AutoMirrored.Filled.List,
+    ),
+    TopLevelDestination(
+        StatisticsRoute,
+        listOf(StatisticsRoute::class),
+        R.string.navigation_statistics,
+        Icons.Filled.Info,
+    ),
+    TopLevelDestination(
+        SettingsRoute,
+        listOf(SettingsRoute::class),
+        R.string.navigation_settings,
+        Icons.Filled.Settings,
+    ),
+)
+
+/**
+ * Raíz de la app. La navegación principal se adapta al ancho de la ventana: barra inferior
+ * en ventanas compactas (móvil en vertical) y riel lateral en las demás.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ExamTrainerApp() {
+fun ExamTrainerApp(widthSizeClass: WindowWidthSizeClass) {
     val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+    val useBottomBar = widthSizeClass == WindowWidthSizeClass.Compact
+
+    fun isSelected(item: TopLevelDestination): Boolean =
+        currentDestination?.hierarchy?.any { destination ->
+            item.routes.any { destination.hasRoute(it) }
+        } == true
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.navigation_title)) },
-                actions = {
-                    AppNavigationMenu(
-                        onNavigate = { destination ->
-                            navController.navigateToTopLevel(destination)
-                        }
-                    )
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.navigation_title)) }) },
+        bottomBar = {
+            if (useBottomBar) {
+                NavigationBar {
+                    topLevelDestinations.forEach { item ->
+                        NavigationBarItem(
+                            selected = isSelected(item),
+                            onClick = { navController.navigateToTopLevel(item.route) },
+                            icon = { Icon(item.icon, contentDescription = null) },
+                            label = { Text(stringResource(item.labelRes)) },
+                        )
+                    }
                 }
-            )
-        }
+            }
+        },
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = HomeRoute,
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable<HomeRoute> {
-                HomeScreen(
-                    onSelectExam = { navController.navigate(ExamSelectionRoute) },
-                    onLogin = { navController.navigate(LoginRoute) }
-                )
-            }
-            composable<ExamSelectionRoute> {
-                ExamSelectionContainer(
-                    onOpenExam = { examId ->
-                        navController.navigate(ExamDetailRoute(examId))
+        Row(modifier = Modifier.padding(innerPadding)) {
+            if (!useBottomBar) {
+                // El Scaffold ya descuenta las barras del sistema en `innerPadding`; sin esto el
+                // riel las sumaría una segunda vez.
+                NavigationRail(windowInsets = WindowInsets(0, 0, 0, 0)) {
+                    topLevelDestinations.forEach { item ->
+                        NavigationRailItem(
+                            selected = isSelected(item),
+                            onClick = { navController.navigateToTopLevel(item.route) },
+                            icon = { Icon(item.icon, contentDescription = null) },
+                            label = { Text(stringResource(item.labelRes)) },
+                        )
                     }
-                )
+                }
             }
-            composable<ExamDetailRoute> {
-                ExamDetailContainer(
-                    onStartExam = { examId ->
-                        navController.navigate(ExamSimulationRoute(examId))
-                    }
-                )
-            }
-            composable<ExamSimulationRoute> {
-                SimulationContainer(
-                    onShowResult = { attemptId ->
-                        // Se saca el simulacro de la pila: volver atrás desde el resultado
-                        // no debe reabrir un simulacro ya terminado.
-                        navController.navigate(ExamResultRoute(attemptId)) {
-                            popUpTo<ExamSimulationRoute> { inclusive = true }
-                        }
-                    }
-                )
-            }
-            composable<ExamResultRoute> {
-                ResultContainer(
-                    onOpenStatistics = { navController.navigate(StatisticsRoute) }
-                )
-            }
-            composable<StatisticsRoute> {
-                StatisticsContainer(
-                    onOpenAttempt = { attemptId ->
-                        navController.navigate(ExamResultRoute(attemptId))
-                    }
-                )
-            }
-            composable<SettingsRoute> {
-                SettingsContainer()
-            }
-            composable<LoginRoute> {
-                PlaceholderDestination(
-                    title = stringResource(R.string.login_title),
-                    description = stringResource(R.string.login_description),
-                    actionLabel = stringResource(R.string.login_register),
-                    onAction = { navController.navigate(RegisterRoute) }
-                )
-            }
-            composable<RegisterRoute> {
-                PlaceholderDestination(
-                    title = stringResource(R.string.register_title),
-                    description = stringResource(R.string.register_description),
-                    actionLabel = stringResource(R.string.register_back_to_login),
-                    onAction = { navController.popBackStack() }
-                )
-            }
+            AppNavHost(navController = navController, modifier = Modifier.weight(1f))
         }
     }
 }
 
-private enum class MainMenuDestination {
-    HOME,
-    EXAMS,
-    STATISTICS,
-    SETTINGS
-}
-
 @Composable
-private fun AppNavigationMenu(onNavigate: (MainMenuDestination) -> Unit) {
-    var expanded by rememberSaveable { mutableStateOf(false) }
-    val menuDescription = stringResource(R.string.navigation_menu_description)
-
-    Box {
-        IconButton(
-            onClick = { expanded = true },
-            modifier = Modifier.semantics {
-                contentDescription = menuDescription
-            }
-        ) {
-            Text(
-                text = "⋮",
-                style = MaterialTheme.typography.titleLarge
+private fun AppNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+    NavHost(
+        navController = navController,
+        startDestination = HomeRoute,
+        modifier = modifier,
+    ) {
+        composable<HomeRoute> {
+            HomeScreen(
+                onSelectExam = { navController.navigate(ExamSelectionRoute) },
+                onLogin = { navController.navigate(LoginRoute) }
             )
         }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.navigation_home)) },
-                onClick = {
-                    expanded = false
-                    onNavigate(MainMenuDestination.HOME)
+        composable<ExamSelectionRoute> {
+            ExamSelectionContainer(
+                onOpenExam = { examId ->
+                    navController.navigate(ExamDetailRoute(examId))
                 }
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.navigation_exams)) },
-                onClick = {
-                    expanded = false
-                    onNavigate(MainMenuDestination.EXAMS)
+        }
+        composable<ExamDetailRoute> {
+            ExamDetailContainer(
+                onStartExam = { examId ->
+                    navController.navigate(ExamSimulationRoute(examId))
                 }
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.navigation_statistics)) },
-                onClick = {
-                    expanded = false
-                    onNavigate(MainMenuDestination.STATISTICS)
+        }
+        composable<ExamSimulationRoute> {
+            SimulationContainer(
+                onShowResult = { attemptId ->
+                    // Se saca el simulacro de la pila: volver atrás desde el resultado
+                    // no debe reabrir un simulacro ya terminado.
+                    navController.navigate(ExamResultRoute(attemptId)) {
+                        popUpTo<ExamSimulationRoute> { inclusive = true }
+                    }
                 }
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.navigation_settings)) },
-                onClick = {
-                    expanded = false
-                    onNavigate(MainMenuDestination.SETTINGS)
+        }
+        composable<ExamResultRoute> {
+            ResultContainer(
+                onOpenStatistics = { navController.navigate(StatisticsRoute) }
+            )
+        }
+        composable<StatisticsRoute> {
+            StatisticsContainer(
+                onOpenAttempt = { attemptId ->
+                    navController.navigate(ExamResultRoute(attemptId))
                 }
+            )
+        }
+        composable<SettingsRoute> {
+            SettingsContainer()
+        }
+        composable<LoginRoute> {
+            PlaceholderDestination(
+                title = stringResource(R.string.login_title),
+                description = stringResource(R.string.login_description),
+                actionLabel = stringResource(R.string.login_register),
+                onAction = { navController.navigate(RegisterRoute) }
+            )
+        }
+        composable<RegisterRoute> {
+            PlaceholderDestination(
+                title = stringResource(R.string.register_title),
+                description = stringResource(R.string.register_description),
+                actionLabel = stringResource(R.string.register_back_to_login),
+                onAction = { navController.popBackStack() }
             )
         }
     }
@@ -236,15 +259,6 @@ private fun PlaceholderDestination(
                 Text(actionLabel)
             }
         }
-    }
-}
-
-private fun NavHostController.navigateToTopLevel(destination: MainMenuDestination) {
-    when (destination) {
-        MainMenuDestination.HOME -> navigateToTopLevel(HomeRoute)
-        MainMenuDestination.EXAMS -> navigateToTopLevel(ExamSelectionRoute)
-        MainMenuDestination.STATISTICS -> navigateToTopLevel(StatisticsRoute)
-        MainMenuDestination.SETTINGS -> navigateToTopLevel(SettingsRoute)
     }
 }
 
