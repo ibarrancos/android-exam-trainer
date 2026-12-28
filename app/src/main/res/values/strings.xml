@@ -17,6 +17,10 @@
     <string name="statistics_title">Estadísticas</string>
     <string name="action_accept">Aceptar</string>
     <string name="action_cancel">Cancelar</string>
+    <string name="appearance_title">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
     <string name="reminder_title">Recordatorio diario</string>
     <string name="reminder_switch_label">Avisarme cada día para entrenar</string>
     <string name="reminder_time_label">Hora del aviso</string>

@@ -32,7 +32,10 @@ fun SettingsContainer(viewModel: SettingsViewModel = hiltViewModel()) {
         onUrlChange = viewModel::onUrlChange,
         onSave = viewModel::save,
         onReset = viewModel::reset,
-        extraContent = { ReminderSection() },
+        extraContent = {
+            AppearanceSection()
+            ReminderSection()
+        },
     )
 }
 
