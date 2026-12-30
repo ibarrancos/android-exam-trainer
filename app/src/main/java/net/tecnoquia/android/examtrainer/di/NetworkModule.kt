@@ -7,6 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
 import net.tecnoquia.android.examtrainer.data.remote.AuthApi
+import net.tecnoquia.android.examtrainer.data.remote.AuthInterceptor
 import net.tecnoquia.android.examtrainer.data.remote.BaseUrlInterceptor
 import net.tecnoquia.android.examtrainer.data.remote.QuizApi
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository.Companion.DEFAULT_BACKEND_URL
@@ -33,9 +34,13 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(baseUrlInterceptor: BaseUrlInterceptor): OkHttpClient = OkHttpClient.Builder()
+    fun provideOkHttpClient(
+        baseUrlInterceptor: BaseUrlInterceptor,
+        authInterceptor: AuthInterceptor,
+    ): OkHttpClient = OkHttpClient.Builder()
         // Primero reescribe la URL; así el log muestra la dirección real de la petición.
         .addInterceptor(baseUrlInterceptor)
+        .addInterceptor(authInterceptor)
         .addInterceptor { chain ->
             // El backend responde XML por defecto: pedimos JSON explícitamente.
             chain.proceed(chain.request().newBuilder().header("Accept", "application/json").build())
