@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
+import net.tecnoquia.android.examtrainer.data.remote.AuthApi
 import net.tecnoquia.android.examtrainer.data.remote.BaseUrlInterceptor
 import net.tecnoquia.android.examtrainer.data.remote.QuizApi
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository.Companion.DEFAULT_BACKEND_URL
@@ -44,11 +45,18 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideQuizApi(client: OkHttpClient, json: Json): QuizApi = Retrofit.Builder()
+    fun provideRetrofit(client: OkHttpClient, json: Json): Retrofit = Retrofit.Builder()
         // La URL real la decide BaseUrlInterceptor; esta es solo la base de partida.
         .baseUrl(DEFAULT_BACKEND_URL)
         .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
-        .create(QuizApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideQuizApi(retrofit: Retrofit): QuizApi = retrofit.create(QuizApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAuthApi(retrofit: Retrofit): AuthApi = retrofit.create(AuthApi::class.java)
 }

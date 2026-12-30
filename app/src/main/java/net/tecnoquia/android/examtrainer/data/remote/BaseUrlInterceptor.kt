@@ -15,12 +15,18 @@ import okhttp3.Response
  *
  * Ejemplo: base por defecto `http://a/quiz/api/` + petición `topics`, con URL guardada
  * `https://b/v2/` → la petición final es `https://b/v2/topics`.
+ *
+ * La autenticación no cuelga de la URL del repositorio sino de su **carpeta padre**
+ * (`.../v1/auth/` junto a `.../v1/repository/`). Una petición `../auth/login` llega como
+ * `/quiz/api/v1/auth/login`: se le quita el padre por defecto (`/quiz/api/v1/`) y se le pone el
+ * padre de la URL guardada (`https://b/v2/` → `https://b/auth/login`).
  */
 class BaseUrlInterceptor @Inject constructor(
     private val settings: SettingsRepository,
 ) : Interceptor {
 
     private val defaultUrl = DEFAULT_BACKEND_URL.toHttpUrl()
+    private val defaultParentPath = parentPath(defaultUrl.encodedPath)
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
@@ -29,13 +35,23 @@ class BaseUrlInterceptor @Inject constructor(
         val configured = runBlocking { settings.getBackendUrl() }.toHttpUrlOrNull()
             ?: return chain.proceed(request)
 
-        val relativePath = request.url.encodedPath.removePrefix(defaultUrl.encodedPath)
+        val path = request.url.encodedPath
+        val newPath = if (path.startsWith(defaultUrl.encodedPath) || !path.startsWith(defaultParentPath)) {
+            configured.encodedPath + path.removePrefix(defaultUrl.encodedPath)
+        } else {
+            // Ruta hermana del repositorio, como la autenticación.
+            parentPath(configured.encodedPath) + path.removePrefix(defaultParentPath)
+        }
         val newUrl = request.url.newBuilder()
             .scheme(configured.scheme)
             .host(configured.host)
             .port(configured.port)
-            .encodedPath(configured.encodedPath + relativePath)
+            .encodedPath(newPath)
             .build()
         return chain.proceed(request.newBuilder().url(newUrl).build())
     }
+
+    /** `/a/b/c/` → `/a/b/`. Para `/` devuelve `/`. */
+    private fun parentPath(encodedPath: String): String =
+        encodedPath.trimEnd('/').substringBeforeLast('/') + "/"
 }
