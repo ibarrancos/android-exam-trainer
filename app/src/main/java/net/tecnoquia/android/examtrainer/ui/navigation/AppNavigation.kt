@@ -1,20 +1,15 @@
 package net.tecnoquia.android.examtrainer.ui.navigation
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -28,7 +23,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -40,6 +34,8 @@ import androidx.navigation.compose.rememberNavController
 import kotlin.reflect.KClass
 import kotlinx.serialization.Serializable
 import net.tecnoquia.android.examtrainer.R
+import net.tecnoquia.android.examtrainer.ui.auth.LoginContainer
+import net.tecnoquia.android.examtrainer.ui.auth.RegisterContainer
 import net.tecnoquia.android.examtrainer.ui.common.CenteredContent
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
 import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
@@ -239,45 +235,20 @@ private fun AppNavHost(
         }
         composable<LoginRoute> {
             CenteredContent {
-                PlaceholderDestination(
-                    title = stringResource(R.string.login_title),
-                    description = stringResource(R.string.login_description),
-                    actionLabel = stringResource(R.string.login_register),
-                    onAction = { navController.navigate(RegisterRoute) }
+                LoginContainer(
+                    onLoggedIn = { navController.popBackStack() },
+                    onGoToRegister = { navController.navigate(RegisterRoute) }
                 )
             }
         }
         composable<RegisterRoute> {
             CenteredContent {
-                PlaceholderDestination(
-                    title = stringResource(R.string.register_title),
-                    description = stringResource(R.string.register_description),
-                    actionLabel = stringResource(R.string.register_back_to_login),
-                    onAction = { navController.popBackStack() }
+                RegisterContainer(
+                    // Registrarse inicia sesión: se vuelve a donde se estaba antes de pedir el
+                    // acceso, saltando también la pantalla de login por la que se llegó.
+                    onRegistered = { navController.popBackStack<LoginRoute>(inclusive = true) },
+                    onBackToLogin = { navController.popBackStack() }
                 )
-            }
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderDestination(
-    title: String,
-    description: String,
-    actionLabel: String? = null,
-    onAction: () -> Unit = {}
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text(title, style = MaterialTheme.typography.headlineSmall)
-        Text(description, style = MaterialTheme.typography.bodyLarge)
-        if (actionLabel != null) {
-            Button(onClick = onAction) {
-                Text(actionLabel)
             }
         }
     }
