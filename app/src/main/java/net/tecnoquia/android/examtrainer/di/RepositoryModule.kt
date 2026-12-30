@@ -10,6 +10,7 @@ import net.tecnoquia.android.examtrainer.data.repository.AttemptRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.AuthRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.QuizRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.ReminderRepositoryImpl
+import net.tecnoquia.android.examtrainer.data.repository.SessionRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.SettingsRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.StatisticsRepositoryImpl
 import net.tecnoquia.android.examtrainer.domain.AttemptRepository
@@ -17,6 +18,7 @@ import net.tecnoquia.android.examtrainer.domain.AuthRepository
 import net.tecnoquia.android.examtrainer.domain.QuizRepository
 import net.tecnoquia.android.examtrainer.domain.ReminderRepository
 import net.tecnoquia.android.examtrainer.domain.ReminderScheduler
+import net.tecnoquia.android.examtrainer.domain.SessionRepository
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository
 import net.tecnoquia.android.examtrainer.domain.StatisticsRepository
 
@@ -28,6 +30,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindQuizRepository(impl: QuizRepositoryImpl): QuizRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSessionRepository(impl: SessionRepositoryImpl): SessionRepository
 
     @Binds
     @Singleton
