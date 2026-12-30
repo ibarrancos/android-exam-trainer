@@ -17,11 +17,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.tecnoquia.android.examtrainer.R
+import net.tecnoquia.android.examtrainer.ui.auth.SessionUiState
 import net.tecnoquia.android.examtrainer.ui.theme.ExamTrainerTheme
 
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
+    session: SessionUiState = SessionUiState.Guest,
     onSelectExam: () -> Unit = {},
     onLogin: () -> Unit = {}
 ) {
@@ -47,8 +49,17 @@ fun HomeScreen(
         Button(onClick = onSelectExam) {
             Text(text = stringResource(R.string.home_select_exam))
         }
-        TextButton(onClick = onLogin) {
-            Text(text = stringResource(R.string.home_login))
+        when (session) {
+            // Mientras se lee la sesión no se muestra nada, para que el botón no parpadee.
+            SessionUiState.Loading -> Unit
+            SessionUiState.Guest -> TextButton(onClick = onLogin) {
+                Text(text = stringResource(R.string.home_login))
+            }
+            is SessionUiState.SignedIn -> Text(
+                text = stringResource(R.string.home_greeting, session.username),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

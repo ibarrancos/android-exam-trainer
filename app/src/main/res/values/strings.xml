@@ -4,6 +4,11 @@
     <string name="home_description">Practica con exámenes tipo test y sigue tu progreso.</string>
     <string name="home_select_exam">Elegir examen</string>
     <string name="home_login">Iniciar sesión</string>
+    <string name="home_greeting">Hola, %1$s</string>
+    <string name="account_title">Cuenta</string>
+    <string name="account_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="account_guest">Estás usando la app como invitado. Tus resultados se guardan solo en este dispositivo.</string>
+    <string name="account_logout">Cerrar sesión</string>
     <string name="navigation_home">Inicio</string>
     <string name="navigation_exams">Exámenes</string>
     <string name="navigation_statistics">Estadísticas</string>

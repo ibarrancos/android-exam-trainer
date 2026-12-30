@@ -25,7 +25,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import net.tecnoquia.android.examtrainer.R
 
 @Composable
-fun SettingsContainer(viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsContainer(
+    onLogin: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     SettingsScreen(
         state = state,
@@ -33,6 +36,7 @@ fun SettingsContainer(viewModel: SettingsViewModel = hiltViewModel()) {
         onSave = viewModel::save,
         onReset = viewModel::reset,
         extraContent = {
+            AccountSection(onLogin = onLogin)
             AppearanceSection()
             ReminderSection()
         },

@@ -39,7 +39,7 @@ import net.tecnoquia.android.examtrainer.ui.auth.RegisterContainer
 import net.tecnoquia.android.examtrainer.ui.common.CenteredContent
 import net.tecnoquia.android.examtrainer.ui.exams.ExamSelectionContainer
 import net.tecnoquia.android.examtrainer.ui.exams.detail.ExamDetailContainer
-import net.tecnoquia.android.examtrainer.ui.home.HomeScreen
+import net.tecnoquia.android.examtrainer.ui.home.HomeContainer
 import net.tecnoquia.android.examtrainer.ui.result.ResultContainer
 import net.tecnoquia.android.examtrainer.ui.settings.SettingsContainer
 import net.tecnoquia.android.examtrainer.ui.simulation.SimulationContainer
@@ -180,7 +180,7 @@ private fun AppNavHost(
         modifier = modifier,
     ) {
         composable<HomeRoute> {
-            HomeScreen(
+            HomeContainer(
                 onSelectExam = { navController.navigate(ExamSelectionRoute) },
                 onLogin = { navController.navigate(LoginRoute) }
             )
@@ -231,7 +231,9 @@ private fun AppNavHost(
             )
         }
         composable<SettingsRoute> {
-            CenteredContent { SettingsContainer() }
+            CenteredContent {
+                SettingsContainer(onLogin = { navController.navigate(LoginRoute) })
+            }
         }
         composable<LoginRoute> {
             CenteredContent {
