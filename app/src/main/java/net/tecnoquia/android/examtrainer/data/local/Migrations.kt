@@ -4,6 +4,16 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
+ * Versión 2 → 3: añade `userId` al intento. Es nulo, así que los intentos que ya había quedan
+ * como intentos de invitado y siguen visibles sin sesión.
+ */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `attempt` ADD COLUMN `userId` TEXT")
+    }
+}
+
+/**
  * Versión 1 → 2: añade las tablas de intentos. No toca `app_setting`, así que los ajustes
  * guardados se conservan. El SQL es el que Room exporta en `schemas/.../2.json`.
  */

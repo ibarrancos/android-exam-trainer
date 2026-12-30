@@ -26,9 +26,12 @@ data class TopicRow(
 )
 
 /**
- * Consultas agregadas para la pantalla de estadísticas. Devuelven `Flow`: Room vuelve a
- * emitir cuando cambian las tablas consultadas, así que la pantalla se actualiza sola al
- * guardar un intento nuevo.
+ * Consultas agregadas para la pantalla de estadísticas. Cada una recibe el usuario de la sesión
+ * (`null` = invitado) y solo cuenta sus intentos. Se compara con `IS` y no con `=`, porque en
+ * SQL `NULL = NULL` no es verdadero y los intentos de invitado nunca coincidirían.
+ *
+ * Devuelven `Flow`: Room vuelve a emitir cuando cambian las tablas consultadas, así que la
+ * pantalla se actualiza sola al guardar un intento nuevo.
  */
 @Dao
 interface StatisticsDao {
@@ -38,15 +41,19 @@ interface StatisticsDao {
         SELECT COUNT(*) AS attempts,
                AVG(score) AS averageScore,
                MAX(score) AS bestScore,
-               (SELECT AVG(responseMillis) FROM attempt_answer) AS averageResponseMillis
+               (SELECT AVG(r.responseMillis)
+                  FROM attempt_answer r
+                  JOIN attempt i ON i.id = r.attemptId
+                 WHERE i.userId IS :userId) AS averageResponseMillis
         FROM attempt
+        WHERE userId IS :userId
         """,
     )
-    fun observeSummary(): Flow<SummaryRow>
+    fun observeSummary(userId: String?): Flow<SummaryRow>
 
-    /** Todos los intentos, del más reciente al más antiguo. */
-    @Query("SELECT * FROM attempt ORDER BY finishedAt DESC")
-    fun observeAttempts(): Flow<List<Attempt>>
+    /** Los intentos del usuario, del más reciente al más antiguo. */
+    @Query("SELECT * FROM attempt WHERE userId IS :userId ORDER BY finishedAt DESC")
+    fun observeAttempts(userId: String?): Flow<List<Attempt>>
 
     /**
      * Temas con al menos un fallo, de más a menos fallos. Una pregunta con varios temas cuenta
@@ -62,11 +69,13 @@ interface StatisticsDao {
                AVG(a.responseMillis) AS averageResponseMillis
         FROM attempt_answer a
         JOIN attempt_answer_topic t ON t.attemptAnswerId = a.id
+        JOIN attempt i ON i.id = a.attemptId
+        WHERE i.userId IS :userId
         GROUP BY t.topicId
         HAVING wrongCount > 0
         ORDER BY wrongCount DESC, answered DESC
         LIMIT :limit
         """,
     )
-    fun observeTopicsWithMostErrors(limit: Int): Flow<List<TopicRow>>
+    fun observeTopicsWithMostErrors(userId: String?, limit: Int): Flow<List<TopicRow>>
 }

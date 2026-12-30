@@ -13,7 +13,7 @@ import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswerTopic
 /** Base de datos local de la app. Al cambiar el esquema hay que subir `version` y migrar. */
 @Database(
     entities = [AppSetting::class, Attempt::class, AttemptAnswer::class, AttemptAnswerTopic::class],
-    version = 2,
+    version = 3,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun appSettingDao(): AppSettingDao

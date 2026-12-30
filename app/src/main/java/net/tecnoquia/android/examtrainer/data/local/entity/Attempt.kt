@@ -18,6 +18,8 @@ enum class SyncStatus {
  * @property finishedAt instante de fin, en milisegundos desde 1970 (UTC).
  * @property totalSeconds reloj total del simulacro, incluido el tiempo de feedback.
  * @property averageResponseMillis media del tiempo de respuesta, sin contar el feedback.
+ * @property userId `username` del usuario con sesión al terminar el simulacro; `null` si se hizo
+ * como invitado. Separa las estadísticas de cada usuario en el mismo dispositivo.
  */
 @Entity(tableName = "attempt")
 data class Attempt(
@@ -32,4 +34,5 @@ data class Attempt(
     val totalSeconds: Long,
     val averageResponseMillis: Long,
     val syncStatus: SyncStatus = SyncStatus.PENDIENTE_SINCRONIZAR,
+    val userId: String? = null,
 )

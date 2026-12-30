@@ -10,6 +10,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import net.tecnoquia.android.examtrainer.data.local.AppDatabase
 import net.tecnoquia.android.examtrainer.data.local.MIGRATION_1_2
+import net.tecnoquia.android.examtrainer.data.local.MIGRATION_2_3
 import net.tecnoquia.android.examtrainer.data.local.dao.AppSettingDao
 import net.tecnoquia.android.examtrainer.data.local.dao.AttemptDao
 import net.tecnoquia.android.examtrainer.data.local.dao.StatisticsDao
@@ -22,7 +23,7 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, "examtrainer.db")
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
 
     @Provides

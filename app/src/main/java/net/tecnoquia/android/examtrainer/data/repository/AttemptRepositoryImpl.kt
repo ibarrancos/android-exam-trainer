@@ -9,11 +9,13 @@ import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswerTopic
 import net.tecnoquia.android.examtrainer.domain.AttemptRepository
+import net.tecnoquia.android.examtrainer.domain.SessionRepository
 import net.tecnoquia.android.examtrainer.domain.model.AttemptResult
 import net.tecnoquia.android.examtrainer.domain.simulation.SimulationState
 
 class AttemptRepositoryImpl @Inject constructor(
     private val dao: AttemptDao,
+    private val sessions: SessionRepository,
 ) : AttemptRepository {
 
     override suspend fun saveAttempt(state: SimulationState): Result<String> {
@@ -34,6 +36,8 @@ class AttemptRepositoryImpl @Inject constructor(
             score = state.score,
             totalSeconds = state.elapsedSeconds,
             averageResponseMillis = averageMillis,
+            // Usuario de la sesión en el momento de guardar; sin sesión, invitado.
+            userId = sessions.getSession()?.username,
         )
         val topicsByQuestion = state.questions.associate { it.id to it.topics }
         val answers = state.answered.map { given ->
