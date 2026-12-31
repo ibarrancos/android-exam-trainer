@@ -3,6 +3,8 @@ package net.tecnoquia.android.examtrainer.data.repository
 import java.util.UUID
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import net.tecnoquia.android.examtrainer.data.local.dao.AttemptDao
 import net.tecnoquia.android.examtrainer.data.local.dao.NewAttemptAnswer
 import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
@@ -70,5 +72,5 @@ class AttemptRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getAttempt(id: String): AttemptResult? = dao.getById(id)?.toDomain()
+    override fun observeAttempt(id: String): Flow<AttemptResult?> = dao.observeById(id).map { it?.toDomain() }
 }

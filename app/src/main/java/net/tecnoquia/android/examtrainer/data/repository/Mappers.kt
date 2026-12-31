@@ -8,6 +8,7 @@ import net.tecnoquia.android.examtrainer.data.local.dao.SummaryRow
 import net.tecnoquia.android.examtrainer.data.local.dao.TopicRow
 import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
+import net.tecnoquia.android.examtrainer.data.local.entity.SyncStatus
 import net.tecnoquia.android.examtrainer.data.remote.dto.AttemptAnswerDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.AttemptRequestDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.AnswerDto
@@ -22,6 +23,7 @@ import net.tecnoquia.android.examtrainer.domain.model.AttemptSummary
 import net.tecnoquia.android.examtrainer.domain.model.Exam
 import net.tecnoquia.android.examtrainer.domain.model.ExamSummary
 import net.tecnoquia.android.examtrainer.domain.model.Question
+import net.tecnoquia.android.examtrainer.domain.model.SyncState
 import net.tecnoquia.android.examtrainer.domain.model.Topic
 import net.tecnoquia.android.examtrainer.domain.model.TopicStats
 import net.tecnoquia.android.examtrainer.domain.model.YearFacet
@@ -86,6 +88,12 @@ fun Attempt.toDomain() = AttemptResult(
     score = score,
     totalSeconds = totalSeconds,
     averageResponseSeconds = averageResponseMillis / 1000.0,
+    sync = when {
+        userId == null -> SyncState.GUEST
+        syncStatus == SyncStatus.SINCRONIZADO -> SyncState.SYNCED
+        syncStatus == SyncStatus.RECHAZADO -> SyncState.REJECTED
+        else -> SyncState.PENDING
+    },
 )
 
 /** Sin intentos, SQL devuelve `NULL` en las medias; se traducen a 0. */

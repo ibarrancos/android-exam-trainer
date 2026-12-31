@@ -25,6 +25,7 @@ import java.util.Date
 import java.util.Locale
 import net.tecnoquia.android.examtrainer.R
 import net.tecnoquia.android.examtrainer.domain.model.AttemptResult
+import net.tecnoquia.android.examtrainer.domain.model.SyncState
 import net.tecnoquia.android.examtrainer.ui.common.UiState
 import net.tecnoquia.android.examtrainer.ui.common.errorMessage
 import net.tecnoquia.android.examtrainer.ui.simulation.formatClock
@@ -35,13 +36,12 @@ fun ResultContainer(
     viewModel: ResultViewModel = hiltViewModel(),
 ) {
     val result by viewModel.result.collectAsStateWithLifecycle()
-    ResultScreen(result = result, onRetry = viewModel::load, onOpenStatistics = onOpenStatistics)
+    ResultScreen(result = result, onOpenStatistics = onOpenStatistics)
 }
 
 @Composable
 fun ResultScreen(
     result: UiState<AttemptResult>,
-    onRetry: () -> Unit,
     onOpenStatistics: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -60,7 +60,6 @@ fun ResultScreen(
                 errorMessage(result.cause)
             }
             Text(message, color = MaterialTheme.colorScheme.error)
-            Button(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
         }
 
         is UiState.Success -> ResultContent(result.data, onOpenStatistics, modifier)
@@ -113,8 +112,21 @@ private fun ResultContent(attempt: AttemptResult, onOpenStatistics: () -> Unit, 
                 )
             }
         }
+        SyncStatusText(attempt.sync)
         Button(onClick = onOpenStatistics) { Text(stringResource(R.string.exam_open_statistics)) }
     }
+}
+
+/** Dónde está el resultado: solo en el dispositivo, pendiente de enviar, enviado o rechazado. */
+@Composable
+private fun SyncStatusText(sync: SyncState) {
+    val (text, color) = when (sync) {
+        SyncState.GUEST -> R.string.result_sync_guest to MaterialTheme.colorScheme.onSurfaceVariant
+        SyncState.PENDING -> R.string.result_sync_pending to MaterialTheme.colorScheme.onSurfaceVariant
+        SyncState.SYNCED -> R.string.result_sync_synced to MaterialTheme.colorScheme.primary
+        SyncState.REJECTED -> R.string.result_sync_rejected to MaterialTheme.colorScheme.error
+    }
+    Text(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = color)
 }
 
 @Composable
