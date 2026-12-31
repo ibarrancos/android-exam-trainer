@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
+import net.tecnoquia.android.examtrainer.data.remote.AttemptApi
 import net.tecnoquia.android.examtrainer.data.remote.AuthApi
 import net.tecnoquia.android.examtrainer.data.remote.AuthInterceptor
 import net.tecnoquia.android.examtrainer.data.remote.BaseUrlInterceptor
@@ -60,6 +61,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideQuizApi(retrofit: Retrofit): QuizApi = retrofit.create(QuizApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAttemptApi(retrofit: Retrofit): AttemptApi = retrofit.create(AttemptApi::class.java)
 
     @Provides
     @Singleton

@@ -1,8 +1,15 @@
 package net.tecnoquia.android.examtrainer.data.repository
 
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import net.tecnoquia.android.examtrainer.data.local.dao.SummaryRow
 import net.tecnoquia.android.examtrainer.data.local.dao.TopicRow
 import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
+import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
+import net.tecnoquia.android.examtrainer.data.remote.dto.AttemptAnswerDto
+import net.tecnoquia.android.examtrainer.data.remote.dto.AttemptRequestDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.AnswerDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.ExamDto
 import net.tecnoquia.android.examtrainer.data.remote.dto.ExamFacetsDto
@@ -96,3 +103,38 @@ fun TopicRow.toDomain() = TopicStats(
     wrongCount = wrongCount,
     averageResponseSeconds = averageResponseMillis / 1000.0,
 )
+
+/**
+ * Convierte un intento guardado al cuerpo que espera el backend.
+ *
+ * - `blank` es lo que queda sin responder; como un simulacro solo termina al contestarlo todo
+ *   suele ser 0, pero se calcula para no enviar un intento incoherente.
+ * - `startedAt` no se guarda: se obtiene restando la duración al instante de fin.
+ */
+fun Attempt.toRequest(answers: List<AttemptAnswer>): AttemptRequestDto = AttemptRequestDto(
+    id = id,
+    examId = examId,
+    correct = correctCount,
+    wrong = wrongCount,
+    blank = (totalQuestions - correctCount - wrongCount).coerceAtLeast(0),
+    clientScore = score,
+    startedAt = formatUtc(finishedAt - totalSeconds * 1_000),
+    durationSeconds = totalSeconds,
+    answers = answers.map {
+        AttemptAnswerDto(
+            questionId = it.questionId,
+            answerId = it.answerId,
+            correct = it.isCorrect,
+            responseMillis = it.responseMillis,
+        )
+    }.ifEmpty { null },
+)
+
+/**
+ * Instante en formato `xs:dateTime` UTC (`2026-12-31T10:00:00Z`), que es el que parsea el
+ * backend. `SimpleDateFormat` no es seguro entre hilos, por eso se crea uno en cada llamada.
+ */
+private fun formatUtc(epochMillis: Long): String =
+    SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+        .apply { timeZone = TimeZone.getTimeZone("UTC") }
+        .format(Date(epochMillis))
