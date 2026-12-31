@@ -6,6 +6,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import net.tecnoquia.android.examtrainer.data.reminder.WorkManagerReminderScheduler
+import net.tecnoquia.android.examtrainer.data.sync.WorkManagerSyncScheduler
 import net.tecnoquia.android.examtrainer.data.repository.AttemptRepositoryImpl
 import net.tecnoquia.android.examtrainer.data.repository.AttemptSyncerImpl
 import net.tecnoquia.android.examtrainer.data.repository.AuthRepositoryImpl
@@ -21,6 +22,7 @@ import net.tecnoquia.android.examtrainer.domain.QuizRepository
 import net.tecnoquia.android.examtrainer.domain.ReminderRepository
 import net.tecnoquia.android.examtrainer.domain.ReminderScheduler
 import net.tecnoquia.android.examtrainer.domain.SessionRepository
+import net.tecnoquia.android.examtrainer.domain.SyncScheduler
 import net.tecnoquia.android.examtrainer.domain.SettingsRepository
 import net.tecnoquia.android.examtrainer.domain.StatisticsRepository
 
@@ -64,4 +66,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindReminderScheduler(impl: WorkManagerReminderScheduler): ReminderScheduler
+
+    @Binds
+    @Singleton
+    abstract fun bindSyncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler
 }
