@@ -8,6 +8,7 @@ import net.tecnoquia.android.examtrainer.data.local.TokenCipher
 import net.tecnoquia.android.examtrainer.data.local.dao.AppSettingDao
 import net.tecnoquia.android.examtrainer.data.local.entity.AppSetting
 import net.tecnoquia.android.examtrainer.domain.SessionRepository
+import net.tecnoquia.android.examtrainer.domain.SyncScheduler
 import net.tecnoquia.android.examtrainer.domain.model.AuthSession
 
 /**
@@ -20,6 +21,7 @@ import net.tecnoquia.android.examtrainer.domain.model.AuthSession
 class SessionRepositoryImpl @Inject constructor(
     private val dao: AppSettingDao,
     private val cipher: TokenCipher,
+    private val syncScheduler: SyncScheduler,
 ) : SessionRepository {
 
     override val session: Flow<AuthSession?> = dao.observe(KEY_SESSION).transformLatest { raw ->
@@ -40,6 +42,8 @@ class SessionRepositoryImpl @Inject constructor(
         val value = listOf(session.username, session.expiresAtMillis.toString(), cipher.encrypt(session.accessToken))
             .joinToString(SEPARATOR)
         dao.put(AppSetting(KEY_SESSION, value))
+        // Al iniciar sesión se envían los intentos que este usuario dejó pendientes.
+        syncScheduler.requestSync()
     }
 
     override suspend fun end() = dao.delete(KEY_SESSION)

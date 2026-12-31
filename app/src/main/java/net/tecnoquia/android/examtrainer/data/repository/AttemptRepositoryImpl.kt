@@ -10,12 +10,14 @@ import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswerTopic
 import net.tecnoquia.android.examtrainer.domain.AttemptRepository
 import net.tecnoquia.android.examtrainer.domain.SessionRepository
+import net.tecnoquia.android.examtrainer.domain.SyncScheduler
 import net.tecnoquia.android.examtrainer.domain.model.AttemptResult
 import net.tecnoquia.android.examtrainer.domain.simulation.SimulationState
 
 class AttemptRepositoryImpl @Inject constructor(
     private val dao: AttemptDao,
     private val sessions: SessionRepository,
+    private val syncScheduler: SyncScheduler,
 ) : AttemptRepository {
 
     override suspend fun saveAttempt(state: SimulationState): Result<String> {
@@ -25,6 +27,7 @@ class AttemptRepositoryImpl @Inject constructor(
         } else {
             state.answered.sumOf { it.responseMillis } / state.answered.size
         }
+        val userId = sessions.getSession()?.username
         val attempt = Attempt(
             id = attemptId,
             examId = state.examId,
@@ -37,7 +40,7 @@ class AttemptRepositoryImpl @Inject constructor(
             totalSeconds = state.elapsedSeconds,
             averageResponseMillis = averageMillis,
             // Usuario de la sesión en el momento de guardar; sin sesión, invitado.
-            userId = sessions.getSession()?.username,
+            userId = userId,
         )
         val topicsByQuestion = state.questions.associate { it.id to it.topics }
         val answers = state.answered.map { given ->
@@ -57,6 +60,8 @@ class AttemptRepositoryImpl @Inject constructor(
         }
         return try {
             dao.insertComplete(attempt, answers)
+            // Solo los intentos de un usuario se envían; los de invitado se quedan en el dispositivo.
+            if (userId != null) syncScheduler.requestSync()
             Result.success(attemptId)
         } catch (e: CancellationException) {
             throw e
