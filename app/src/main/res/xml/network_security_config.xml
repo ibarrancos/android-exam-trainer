@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    El backend Quiz solo está disponible por HTTP (sin cifrar). Android bloquea ese tráfico
-    por defecto, así que se permite únicamente para este dominio.
+    La app solo admite HTTPS. El backend Quiz se sirve por HTTPS con un certificado de una CA
+    pública (Let's Encrypt), así que no hace falta ninguna excepción. Declararlo de forma
+    explícita evita que un cambio futuro de `targetSdk` o de plataforma reabra el tráfico en
+    claro sin que se note.
 -->
 <network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">quiz.casa.tecnoquia.com</domain>
-    </domain-config>
+    <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

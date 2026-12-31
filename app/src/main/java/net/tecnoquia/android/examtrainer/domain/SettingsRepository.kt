@@ -23,7 +23,7 @@ interface SettingsRepository {
     suspend fun setThemeMode(mode: ThemeMode)
 
     companion object {
-        const val DEFAULT_BACKEND_URL = "http://quiz.casa.tecnoquia.com/quiz/api/v1/repository/"
+        const val DEFAULT_BACKEND_URL = "https://quiz.casa.tecnoquia.com/quiz/api/v1/repository/"
     }
 }
 

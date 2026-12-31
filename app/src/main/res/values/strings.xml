@@ -49,7 +49,7 @@
     <string name="statistics_history_item">%1$d aciertos · %2$d fallos</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_backend_url">URL del backend</string>
-    <string name="settings_backend_url_hint">Dirección base de la API de Quiz, por ejemplo http://servidor/quiz/api/v1/repository/</string>
+    <string name="settings_backend_url_hint">Dirección base de la API de Quiz, por ejemplo https://servidor/quiz/api/v1/repository/</string>
     <string name="settings_backend_url_invalid">Introduce una URL válida que empiece por http:// o https://</string>
     <string name="settings_backend_url_saved">URL guardada</string>
     <string name="settings_save">Guardar</string>
