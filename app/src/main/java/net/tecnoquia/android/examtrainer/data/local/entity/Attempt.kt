@@ -3,10 +3,19 @@ package net.tecnoquia.android.examtrainer.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/** Estado de envío de un intento al backend. */
+/**
+ * Estado de envío de un intento al backend. Room guarda el nombre del valor como texto, así que
+ * añadir un valor nuevo no cambia el esquema.
+ *
+ * - `PENDIENTE_SINCRONIZAR`: aún no se ha enviado, o el envío falló por algo temporal.
+ * - `SINCRONIZADO`: el servidor lo tiene.
+ * - `RECHAZADO`: el servidor lo rechazó por algo que no cambiará al reintentar (datos
+ *   inválidos, examen inexistente o conflicto). Se conserva en el dispositivo pero no se reenvía.
+ */
 enum class SyncStatus {
     PENDIENTE_SINCRONIZAR,
     SINCRONIZADO,
+    RECHAZADO,
 }
 
 /**

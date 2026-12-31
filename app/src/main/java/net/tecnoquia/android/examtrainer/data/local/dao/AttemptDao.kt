@@ -7,6 +7,7 @@ import androidx.room.Transaction
 import net.tecnoquia.android.examtrainer.data.local.entity.Attempt
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswer
 import net.tecnoquia.android.examtrainer.data.local.entity.AttemptAnswerTopic
+import net.tecnoquia.android.examtrainer.data.local.entity.SyncStatus
 
 /**
  * Respuesta de un intento junto con sus temas, lista para insertar. Los temas todavía no
@@ -44,4 +45,18 @@ abstract class AttemptDao {
 
     @Query("SELECT * FROM attempt WHERE id = :id")
     abstract suspend fun getById(id: String): Attempt?
+
+    /**
+     * Intentos de un usuario en un estado, del más antiguo al más reciente. La igualdad con `=`
+     * es la correcta aquí: `userId` nunca es nulo en lo que se envía, porque los intentos de
+     * invitado no se sincronizan.
+     */
+    @Query("SELECT * FROM attempt WHERE userId = :userId AND syncStatus = :status ORDER BY finishedAt")
+    abstract suspend fun getByUserAndStatus(userId: String, status: SyncStatus): List<Attempt>
+
+    @Query("SELECT * FROM attempt_answer WHERE attemptId = :attemptId")
+    abstract suspend fun getAnswers(attemptId: String): List<AttemptAnswer>
+
+    @Query("UPDATE attempt SET syncStatus = :status WHERE id = :id")
+    abstract suspend fun updateStatus(id: String, status: SyncStatus)
 }
